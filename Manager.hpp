@@ -2,6 +2,7 @@
 #include "Agent.hpp"
 #pragma once
 
+#include <cstdlib>
 
 class Manager{
 public:
@@ -13,7 +14,18 @@ public:
 };
 
 inline std::vector<std::pair<Agent* , Agent*>> Manager::createPairs(){
-
+    std::vector<std::pair<Agent*, Agent*>> res;
+    static int size = agents.size();
+    int currSize = size;
+    for(int i = 0; i < size; i += 2, currSize--){
+        std::pair<Agent*, Agent*> currPair;
+        int indexChosen = std::rand() % currSize;;
+        currPair.first = agents[indexChosen];
+        currSize--; 
+        indexChosen = std::rand() % currSize;;
+        currPair.second = agents[indexChosen];
+    }
+    return res;    
 }
 
 inline void Manager::addPoints(std::vector<std::pair<Agent* , Agent*>> VectPairAgent){
