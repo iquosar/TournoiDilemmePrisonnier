@@ -19,7 +19,7 @@ public:
 
 inline std::vector<std::pair<Agent* , Agent*>> Manager::createPairs(){
     std::vector<std::pair<Agent*, Agent*>> res;
-    static int size = agents.size();
+    const int size = agents.size();
     int currSize = size;
     for(int i = 0; i < size; i += 2, currSize--){
         std::pair<Agent*, Agent*> currPair;
