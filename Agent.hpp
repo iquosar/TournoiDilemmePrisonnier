@@ -16,7 +16,10 @@ public:
 
     void seeAndAdd(Agent* agentEnFace);
     std::pair<int,int> repartition();
-    Agent(): point(0) , memory({}) {}
+    Agent(TSHIRT t):m_currTShirt(t), point(0) , memory({}) {}
+    Agent():m_currTShirt(std::rand()%2 ? ROUGE : BLEU), point(0) , memory({}) {}
+    std::string getTshirt();
+
 };
 
 inline std::pair<int,int> Agent::repartition(){
@@ -27,4 +30,8 @@ inline std::pair<int,int> Agent::repartition(){
 
 inline void Agent::seeAndAdd(Agent* agentEnFace){
     memory.push_back(agentEnFace->m_currTShirt);
+}
+
+inline std::string Agent::getTshirt(){
+    return (m_currTShirt == ROUGE ? "ROUGE" : "BLEU");
 }

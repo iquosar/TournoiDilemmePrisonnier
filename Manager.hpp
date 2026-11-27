@@ -5,16 +5,23 @@
 #include <cstdlib>
 #include <iostream>
 
+#define MAX_TOURS 150
+
 class Manager{
 public:
     //forcément pair
     std::vector<Agent*> agents;
+    int m_nbTours;
 
     std::vector<std::pair<Agent* , Agent*>> createPairs();
     void addPoints(std::vector<std::pair<Agent* , Agent*>> VectPairAgent);
 
     Manager(std::vector<Agent*> p_agents)
-            : agents(p_agents) {}
+            : agents(p_agents), m_nbTours(0) {}
+    int start();
+
+    std::pair<int,int> repartition();
+    void jouerTour(const std::vector<std::pair<Agent*, Agent*>>& paires);
 
 };
 
@@ -30,7 +37,7 @@ inline std::vector<std::pair<Agent* , Agent*>> Manager::createPairs(){
         i--; 
         
         indexChosen = std::rand() % i;;
-        currPair.second = agents[indexChosen];
+        currPair.second = agentsCopy[indexChosen];
         agentsCopy.erase(agentsCopy.begin() + indexChosen);    
         res.push_back(currPair);
     }
@@ -48,3 +55,36 @@ inline void Manager::addPoints(std::vector<std::pair<Agent* , Agent*>> VectPairA
     }
 
 }
+
+inline std::pair<int,int> Manager::repartition(){
+    std::pair<int,int> res = {0,0};
+    for(Agent* a : agents) a->m_currTShirt == ROUGE ? res.first++ : res.second++;
+    return res;
+}
+
+inline void Manager::jouerTour(const std::vector<std::pair<Agent*, Agent*>>& paires){
+    for (auto& [a, b] : paires) {
+        a->seeAndAdd(b);
+        b->seeAndAdd(a);
+        if (a->m_currTShirt == b->m_currTShirt) { a->point++; b->point++; }
+    }
+    for (Agent* a : agents) a->switchTshirt();
+}
+
+inline int Manager::start(){
+    std::pair<int,int> pairTotal = repartition();
+    std::cout << "avant while : " << pairTotal.first << " / " << pairTotal.second << std::endl;
+    while(pairTotal.first != 0 && pairTotal.second != 0 && m_nbTours < MAX_TOURS){
+        m_nbTours++;
+        std::vector<std::pair<Agent* , Agent*>> currPair = createPairs();
+        std::cout << "tour : " << m_nbTours << std::endl;
+        for(std::pair<Agent* , Agent*> pa : currPair){
+            std::cout << pa.first->getTshirt() << "|" << pa.second->getTshirt() << std::endl;
+        }
+        jouerTour(currPair);
+        pairTotal = repartition();
+    }
+    std::cout << pairTotal.first << " / " << pairTotal.second << std::endl;
+    return (pairTotal.first == 0 || pairTotal.second == 0) ? m_nbTours : -1;
+}
+
