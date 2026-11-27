@@ -3,6 +3,7 @@
 #include <iostream>
 #include <cstdlib>
 #include "PFRC.hpp"
+#include "RANDOM.hpp"
 
 int main(){
     std::srand(67);
