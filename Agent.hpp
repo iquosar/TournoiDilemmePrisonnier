@@ -6,6 +6,7 @@ enum TSHIRT{ ROUGE = 0 , BLEU = 1};
 
 class Agent{
 public:
+    TSHIRT m_currTShirt;
     int point;
     //t shirt vu jusque là
     std::vector<TSHIRT> memory;
