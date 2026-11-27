@@ -4,9 +4,7 @@
 class RANDOM : public Agent{
 public:
     void switchTshirt() override {
-        int alea = std::rand() % 2;
-        if (alea == 0) m_currTShirt = ROUGE;
-        else BLEU;
+        m_currTShirt = (std::rand() % 2)? ROUGE : BLEU;
 }
     std::string name() override {return "Aléatoire";};
 

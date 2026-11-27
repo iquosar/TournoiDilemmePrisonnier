@@ -6,7 +6,7 @@
 #include "RANDOM.hpp"
 
 int main(){
-    std::srand(67);
+    std::srand(42);
 
     MS ms1 = MS();
     MS ms2 = MS();
