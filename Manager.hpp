@@ -3,6 +3,7 @@
 #include "Agent.hpp"
 
 #include <cstdlib>
+#include <iostream>
 
 class Manager{
 public:
@@ -18,16 +19,20 @@ public:
 };
 
 inline std::vector<std::pair<Agent* , Agent*>> Manager::createPairs(){
+    std::vector<Agent*> agentsCopy = agents;
     std::vector<std::pair<Agent*, Agent*>> res;
-    static int size = agents.size();
-    int currSize = size;
-    for(int i = 0; i < size; i += 2, currSize--){
+    const int size = agents.size();
+    for(int i = size; i > 0; i--){
         std::pair<Agent*, Agent*> currPair;
-        int indexChosen = std::rand() % currSize;;
-        currPair.first = agents[indexChosen];
-        currSize--; 
-        indexChosen = std::rand() % currSize;;
+        int indexChosen = std::rand() % i;
+        currPair.first = agentsCopy[indexChosen];
+        agentsCopy.erase(agentsCopy.begin() + indexChosen);             
+        i--; 
+        
+        indexChosen = std::rand() % i;;
         currPair.second = agents[indexChosen];
+        agentsCopy.erase(agentsCopy.begin() + indexChosen);    
+        res.push_back(currPair);
     }
     return res;    
 }
