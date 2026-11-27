@@ -1,5 +1,7 @@
 #include <vector>
 #include "Agent.hpp"
+#pragma once
+
 
 class Manager{
 public:
@@ -20,8 +22,8 @@ inline void Manager::addPoints(std::vector<std::pair<Agent* , Agent*>> VectPairA
             (pair.first) ->point += 1;
             (pair.second) ->point += 1;
         } 
-        //pair.first -> switchTshirt();
-        //pair.second -> switchTshirt();
+        pair.first -> switchTshirt();
+        pair.second -> switchTshirt();
     }
 
 }
