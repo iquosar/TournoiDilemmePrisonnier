@@ -9,7 +9,7 @@ public:
 
     void switchTshirt() override {
         // si on gagne un point, on incrémente le compteur correspondant dans cette classe
-        if(m_previousPts > point){ 
+        if(m_previousPts < point){ 
             (m_currTShirt == ROUGE)? m_ptsRouge++ : m_ptsBleu++;
         }
         // On change au t shirt qui nous a fait gagné le plus

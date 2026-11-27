@@ -2,15 +2,17 @@
 #include "MS.hpp"
 #include <iostream>
 #include <cstdlib>
+#include "PFRC.hpp"
 
 int main(){
-    std::srand(42);
+    std::srand(67);
 
     MS ms1 = MS();
     MS ms2 = MS();
     MS ms3 = MS();
     MS ms4 = MS();
-    Manager man = Manager(std::vector<Agent*>{&ms1, &ms2, &ms3, &ms4});
+    PFRC a1, a2, a3, a4;
+    Manager man = Manager(std::vector<Agent*>{&a1, &a2, &a3, &a4, &ms1, &ms2, &ms3, &ms4});
 
     int tours = man.start();
     std::cout << "tours : " << tours << std::endl;
