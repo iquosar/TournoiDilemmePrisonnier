@@ -1,11 +1,15 @@
 #pragma once
 #include <vector>
+#include <set>
+#include <algorithm>
 #include "Agent.hpp"
+#include "TETU.hpp"
 
 #include <cstdlib>
 #include <iostream>
 
 #define MAX_TOURS 150
+#define NBR_TETUS 3 // le nombre d'agents tetus
 
 class Manager{
 public:
@@ -72,6 +76,17 @@ inline void Manager::jouerTour(const std::vector<std::pair<Agent*, Agent*>>& pai
 }
 
 inline int Manager::start(){
+    std::set<int> markedTetu;
+    int newTetuIndex;
+    for(int i = 0; i < NBR_TETUS || i < agents.size(); i++){
+        TETU newTetu;
+        int newTetuIndex = std::rand() % agents.size();
+        while (std::count(markedTetu.begin(), markedTetu.end(), newTetuIndex) != 0){
+            newTetuIndex++;
+            newTetuIndex = newTetuIndex % agents.size();
+        }
+        agents[newTetuIndex] = &newTetu;
+    }
     std::pair<int,int> pairTotal = repartition();
     std::cout << "avant while : " << pairTotal.first << " / " << pairTotal.second << std::endl;
     while(pairTotal.first != 0 && pairTotal.second != 0 && m_nbTours < MAX_TOURS){
