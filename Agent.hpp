@@ -10,7 +10,7 @@ public:
     int point;
     //t shirt vu jusque là
     std::vector<TSHIRT> memory;
-    virtual void play(Agent& p) = 0;
+    virtual void switchTshirt() = 0;
     virtual std::string name() = 0;
 
     Agent(): point(0) , memory({}) {}
