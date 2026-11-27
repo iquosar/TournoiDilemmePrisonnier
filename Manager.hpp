@@ -1,6 +1,6 @@
+#pragma once
 #include <vector>
 #include "Agent.hpp"
-#pragma once
 
 #include <cstdlib>
 

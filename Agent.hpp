@@ -1,6 +1,6 @@
+#pragma once
 #include <vector>
 #include <string>
-#pragma once
 
 
 enum TSHIRT{ ROUGE = 0 , BLEU = 1};
