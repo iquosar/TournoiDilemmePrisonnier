@@ -11,6 +11,10 @@ public:
 
     std::vector<std::pair<Agent* , Agent*>> createPairs();
     void addPoints(std::vector<std::pair<Agent* , Agent*>> VectPairAgent);
+
+    Manager(std::vector<Agent*> p_agents)
+            : agents(p_agents) {}
+
 };
 
 inline std::vector<std::pair<Agent* , Agent*>> Manager::createPairs(){
