@@ -2,6 +2,7 @@
 #include <vector>
 #include <set>
 #include <algorithm>
+#include <memory>
 #include "Agent.hpp"
 #include "TETU.hpp"
 
@@ -9,23 +10,30 @@
 #include <iostream>
 
 #define MAX_TOURS 150
-#define NBR_TETUS 3 // le nombre d'agents tetus
+#define CHANCE_TETUS 50 // le pourcentage d'agents tetus
 
 class Manager{
 public:
     //forcément pair
     std::vector<Agent*> agents;
+    std::vector<std::unique_ptr<TETU>> tetus;
     int m_nbTours;
 
     std::vector<std::pair<Agent* , Agent*>> createPairs();
     void addPoints(std::vector<std::pair<Agent* , Agent*>> VectPairAgent);
 
     Manager(std::vector<Agent*> p_agents)
-            : agents(p_agents), m_nbTours(0) {}
+            : agents(p_agents), tetus(), m_nbTours(0) {}
     int start();
 
     std::pair<int,int> repartition();
     void jouerTour(const std::vector<std::pair<Agent*, Agent*>>& paires);
+
+    void printAgents() const {
+        for (const auto& agent : agents) {
+            std::cout << "Agent: " << agent->name() << ", Points: " << agent->point << std::endl;
+        }
+    }
 
 };
 
@@ -76,16 +84,12 @@ inline void Manager::jouerTour(const std::vector<std::pair<Agent*, Agent*>>& pai
 }
 
 inline int Manager::start(){
-    std::set<int> markedTetu;
-    int newTetuIndex;
-    for(int i = 0; i < NBR_TETUS || i < agents.size(); i++){
-        TETU newTetu;
-        int newTetuIndex = std::rand() % agents.size();
-        while (std::count(markedTetu.begin(), markedTetu.end(), newTetuIndex) != 0){
-            newTetuIndex++;
-            newTetuIndex = newTetuIndex % agents.size();
+    for(Agent*& a : agents){
+        if(std::rand() % 100 < CHANCE_TETUS){
+            tetus.push_back(std::make_unique<TETU>());
+            a = tetus.back().get();
+            std::cout << "un agent est devenu têtu" << std::endl;
         }
-        agents[newTetuIndex] = &newTetu;
     }
     std::pair<int,int> pairTotal = repartition();
     std::cout << "avant while : " << pairTotal.first << " / " << pairTotal.second << std::endl;

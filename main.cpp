@@ -18,5 +18,7 @@ int main(){
     int tours = man.start();
     std::cout << "tours : " << tours << std::endl;
 
+    man.printAgents();
+
     return EXIT_SUCCESS;
 }
