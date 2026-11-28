@@ -19,6 +19,8 @@ int main(){
     std::cout << "tours : " << tours << std::endl;
 
     man.printAgents();
+    GRILLE grille(man.agents);
+    std::cout << "nb lignes : " << grille.m_tailleGrille.first << ", nb colonnes : " << grille.m_tailleGrille.second << std::endl;
 
     return EXIT_SUCCESS;
 }

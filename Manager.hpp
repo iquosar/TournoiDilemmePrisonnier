@@ -5,6 +5,7 @@
 #include <memory>
 #include "Agent.hpp"
 #include "TETU.hpp"
+#include "GRILLE.hpp"
 
 #include <cstdlib>
 #include <iostream>
