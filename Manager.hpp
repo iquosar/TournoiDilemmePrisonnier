@@ -16,8 +16,14 @@ public:
     std::vector<std::pair<Agent* , Agent*>> createPairs();
     void addPoints(std::vector<std::pair<Agent* , Agent*>> VectPairAgent);
 
-    Manager(std::vector<Agent*> p_agents)
-            : agents(p_agents), m_nbTours(0) {}
+    // Gains asymétrique
+    int gainRouge;
+    int gainBleu;
+
+    Manager(std::vector<Agent*> p_agents, int p_gainRouge = 1, int p_gainBleu = 1, size_t memoire = 0)
+        : agents(p_agents), m_nbTours(0), gainRouge(p_gainRouge), gainBleu(p_gainBleu) {
+        for (Agent* a : agents) a->tailleMemoire = memoire;
+}
     int start();
 
     std::pair<int,int> repartition();
@@ -66,7 +72,12 @@ inline void Manager::jouerTour(const std::vector<std::pair<Agent*, Agent*>>& pai
     for (auto& [a, b] : paires) {
         a->seeAndAdd(b);
         b->seeAndAdd(a);
-        if (a->m_currTShirt == b->m_currTShirt) { a->point++; b->point++; }
+        //ajout du if pour le gain asymétrique
+        if (a->m_currTShirt == b->m_currTShirt) {
+            int g = (a->m_currTShirt == ROUGE) ? gainRouge : gainBleu;
+            a->point += g;
+            b->point += g;
+        }
     }
     for (Agent* a : agents) a->switchTshirt();
 }
