@@ -27,14 +27,20 @@ public:
     void addPoints(std::vector<std::pair<Agent* , Agent*>> VectPairAgent);
 
     // Gains asymétrique
-    int gainRouge;
-    int gainBleu;
+    int gainRouge = 1;
+    int gainBleu = 1;
+    int memoire = -1;
 
-    Manager(std::vector<Agent*> p_agents, int p_gainRouge = 1, int p_gainBleu = 1, size_t memoire = 0)
+    bool memoireAppliquee = false;
+
+    Manager(std::vector<Agent*> p_agents, int p_gainRouge, int p_gainBleu, int memoire = -1)
         : agents(p_agents), m_nbTours(0), gainRouge(p_gainRouge), gainBleu(p_gainBleu) {
         for (Agent* a : agents) a->tailleMemoire = memoire;
-}
-    int start();
+    }
+
+    Manager(int p_gainRouge, int p_gainBleu, int p_memoire = -1)
+    : agents(), m_ptrAgents(), m_nbTours(0),
+      gainRouge(p_gainRouge), gainBleu(p_gainBleu), memoire(p_memoire) {}
     Manager(std::vector<Agent*> p_agents)
             : agents(p_agents), m_ptrAgents(), m_nbTours(0) {}
     Manager()
@@ -91,6 +97,12 @@ inline std::pair<int,int> Manager::repartition(){
 }
 
 inline void Manager::jouerTour(const std::vector<std::pair<Agent*, Agent*>>& paires){
+    //pas sur de le mettre là, c'est pas beau de faire ça ici 
+    //mais pour l'instant c'est ok 
+    if (!memoireAppliquee) {
+        for (Agent* a : agents) a->tailleMemoire = memoire;
+        memoireAppliquee = true;
+    }
     for (auto& [a, b] : paires) {
         a->seeAndAdd(b);
         b->seeAndAdd(a);
@@ -101,6 +113,7 @@ inline void Manager::jouerTour(const std::vector<std::pair<Agent*, Agent*>>& pai
             b->point += g;
         }
     }
+    for (Agent* a : agents) a->switchTshirt();
 }
 
 inline int Manager::start(bool _voisinage){

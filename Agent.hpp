@@ -29,7 +29,7 @@ public:
     Agent(TSHIRT t):m_currTShirt(t), point(0) , memory({}) {}
     Agent():m_currTShirt(std::rand()%2 ? ROUGE : BLEU), point(0) , memory({}) {}
     std::string getTshirt();
-
+    void setMemoire(int m) { tailleMemoire = m; };
 };
 
 inline std::pair<int,int> Agent::repartition(){
@@ -41,7 +41,7 @@ inline std::pair<int,int> Agent::repartition(){
 inline void Agent::seeAndAdd(Agent* agentEnFace){
     memory.push_back(agentEnFace->m_currTShirt);
     //Mémoire
-    if (tailleMemoire >= 0 && memory.size() > tailleMemoire)
+    if (tailleMemoire >= 0 && memory.size() > (size_t)tailleMemoire)
         memory.erase(memory.begin());
 }
 
