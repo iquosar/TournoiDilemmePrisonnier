@@ -112,8 +112,10 @@ inline void Manager::jouerTour(const std::vector<std::pair<Agent*, Agent*>>& pai
             a->point += g;
             b->point += g;
         }
+        // switch uniquement pour les agents appariés
+        a->switchTshirt();
+        b->switchTshirt();
     }
-    for (Agent* a : agents) a->switchTshirt();
 }
 
 inline int Manager::start(bool _voisinage){
