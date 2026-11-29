@@ -13,8 +13,10 @@
 #include <cstdlib>
 #include <iostream>
 
-#define MAX_TOURS 150
+#define MAX_TOURS 500
+#ifndef CHANCE_TETUS
 #define CHANCE_TETUS 10 // le pourcentage d'agents tetus
+#endif
 
 class Manager{
 public:
