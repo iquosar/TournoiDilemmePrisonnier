@@ -3,19 +3,38 @@
 #include <cstdlib>
 
 int main(){
-    std::srand(42);
+    
+    Manager man = Manager();
 
-    MS ms1 = MS();
-    MS ms2 = MS();
-    MS ms3 = MS();
-    MS ms4 = MS();
-    PFRC a1, a2, a3, a4;
-    Manager man = Manager(std::vector<Agent*>{&a1, &a2, &a3, &a4, &ms1, &ms2, &ms3, &ms4});
+    int seed = 42;
+    int nbMS = 10;
+    int nbPFRC = 10;
+    int nbRANDOM = 10;
+    int nbLASTSHIRT = 10;
+    bool voisinage;
 
-    int tours = man.start(true);
-    std::cout << "tours : " << tours << std::endl;
-
-    man.printAgents();
+    // mériterait d'être améliorer
+    while(true){
+        std::cout << "Entrez le seed (entier) : ";
+        std::cin >> seed;
+        std::cout << "Entrez le nombre d'agents MS : ";
+        std::cin >> nbMS;
+        std::cout << "Entrez le nombre d'agents PFRC : ";
+        std::cin >> nbPFRC;
+        std::cout << "Entrez le nombre d'agents RANDOM : ";
+        std::cin >> nbRANDOM;
+        std::cout << "Entrez le nombre d'agents LASTSHIRT : ";
+        std::cin >> nbLASTSHIRT;
+        std::cout << "Voulez-vous utiliser le voisinage ? (1 pour oui, 0 pour non) : ";
+        std::cin >> voisinage;
+        int tours = man.start(voisinage, seed, nbMS, nbPFRC, nbRANDOM, nbLASTSHIRT);
+        std::cout << "tours : " << tours << std::endl;
+        man.printAgents();
+        std::cout << "Voulez-vous relancer le tournoi avec d'autres paramètres ? (1 pour oui, 0 pour non) : ";
+        int relancer;
+        std::cin >> relancer;
+        if(!relancer) break;
+    }
 
     return EXIT_SUCCESS;
 }

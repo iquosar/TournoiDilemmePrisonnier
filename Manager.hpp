@@ -14,31 +14,34 @@
 #include <iostream>
 
 #define MAX_TOURS 150
-#define CHANCE_TETUS 0 // le pourcentage d'agents tetus
+#define CHANCE_TETUS 10 // le pourcentage d'agents tetus
 
 class Manager{
 public:
     //forcément pair
     std::vector<Agent*> agents;
-    std::vector<std::unique_ptr<TETU>> tetus;
+    std::vector<std::unique_ptr<Agent>> m_ptrAgents;
     int m_nbTours;
 
     std::vector<std::pair<Agent* , Agent*>> createPairs();
     void addPoints(std::vector<std::pair<Agent* , Agent*>> VectPairAgent);
 
     Manager(std::vector<Agent*> p_agents)
-            : agents(p_agents), tetus(), m_nbTours(0) {}
-    int start(bool _voisinage = false, int _seed = 42, int _nbMS = 10, int _nbPFRC = 10, int _nbRANDOM = 10, int _nbLASTSHIRT = 10);
+            : agents(p_agents), m_ptrAgents(), m_nbTours(0) {}
+    Manager()
+            : agents(), m_ptrAgents(), m_nbTours(0) {}
+
+    int start(bool _voisinage);
+    int start(bool _voisinage, int _seed, int _nbMS, int _nbPFRC, int _nbRANDOM, int _nbLASTSHIRT);
 
     std::pair<int,int> repartition();
     void jouerTour(const std::vector<std::pair<Agent*, Agent*>>& paires);
 
     void printAgents() const {
         for (const auto& agent : agents) {
-            std::cout << "Agent: " << agent->name() << ", Points: " << agent->point << std::endl;
+            std::cout << "Agent: " << agent->name() << ", Points: " << agent->point << ", T-Shirt: " << agent->getTshirt() << std::endl;
         }
     }
-
 };
 
 inline std::vector<std::pair<Agent* , Agent*>> Manager::createPairs(){
@@ -88,29 +91,49 @@ inline void Manager::jouerTour(const std::vector<std::pair<Agent*, Agent*>>& pai
     }
 }
 
-inline int Manager::start(bool _voisinage, int _seed, int _nbMS, int _nbPFRC, int _nbRANDOM, int _nbLASTSHIRT){
-    std::srand(_seed);
+inline int Manager::start(bool _voisinage){
     for(Agent*& a : agents){
         if(std::rand() % 100 < CHANCE_TETUS){
-            tetus.push_back(std::make_unique<TETU>());
-            a = tetus.back().get();
+            m_ptrAgents.push_back(std::make_unique<TETU>());
+            a = m_ptrAgents.back().get();
         }
     }
     std::pair<int,int> pairTotal = repartition();
     GRILLE grille(agents);
-    std::cout << "avant while : " << pairTotal.first << " / " << pairTotal.second << std::endl;
+    //std::cout << "avant while : " << pairTotal.first << " / " << pairTotal.second << std::endl;
     while(pairTotal.first != 0 && pairTotal.second != 0 && m_nbTours < MAX_TOURS){
         m_nbTours++;
         std::vector<std::pair<Agent* , Agent*>> currPair = _voisinage ? grille.createPairs() : createPairs();
-        std::cout << "tour : " << m_nbTours << std::endl;
+        /*std::cout << "tour : " << m_nbTours << std::endl;
         for(std::pair<Agent* , Agent*> pa : currPair){
             std::cout << pa.first->getTshirt() << "|" << pa.second->getTshirt() << std::endl;
-        }
+        }*/
         jouerTour(currPair);
         if(_voisinage) grille.resetGrille();
         pairTotal = repartition();
     }
     std::cout << pairTotal.first << " / " << pairTotal.second << std::endl;
     return (pairTotal.first == 0 || pairTotal.second == 0) ? m_nbTours : -1;
+}
+
+inline int Manager::start(bool _voisinage, int _seed, int _nbMS, int _nbPFRC, int _nbRANDOM, int _nbLASTSHIRT){
+    std::srand(_seed);
+    for(int i = 0; i < _nbMS; i++){
+        m_ptrAgents.push_back(std::make_unique<MS>());
+        agents.push_back(m_ptrAgents.back().get());
+    }
+    for(int i = 0; i < _nbPFRC; i++){
+        m_ptrAgents.push_back(std::make_unique<PFRC>());
+        agents.push_back(m_ptrAgents.back().get());
+    }
+    for(int i = 0; i < _nbRANDOM; i++){
+        m_ptrAgents.push_back(std::make_unique<RANDOM>());
+        agents.push_back(m_ptrAgents.back().get());
+    }
+    for(int i = 0; i < _nbLASTSHIRT; i++){
+        m_ptrAgents.push_back(std::make_unique<LASTSHIRT>());
+        agents.push_back(m_ptrAgents.back().get());
+    }
+    return start(_voisinage);
 }
 
