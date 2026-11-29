@@ -13,7 +13,7 @@
 #include <cstdlib>
 #include <iostream>
 
-#define MAX_TOURS 500
+#define MAX_TOURS 150
 #ifndef CHANCE_TETUS
 #define CHANCE_TETUS 10 // le pourcentage d'agents tetus
 #endif
